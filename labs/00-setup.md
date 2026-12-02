@@ -7,7 +7,7 @@ Build the open-source MatIEC compiler locally and execute a real Structured Text
 Read the repository's `AGENTS.md` and [synthetic contract](SPEC.md). Ask the agent to run the commands while you inspect results; the blocks also make the workflow reproducible by a second learner. All blocks assume the repository root:
 
 ```sh
-cd /Users/bear/Documents/CoWork/bear-textbooks/books/agentic-plc-design
+cd ~/agentic-plc-design      # wherever you cloned the course; see SETUP.md Step 1
 python3 project/tools/apd.py --help
 ./check.sh
 ```

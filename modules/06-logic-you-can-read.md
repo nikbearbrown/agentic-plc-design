@@ -24,6 +24,8 @@ Open `project/plc/lead_lag.st`. It is the reference model's logic in ST, origina
 
 Studio 5000 supports ST alongside ladder; OpenPLC (free, open source) runs ST on a laptop. You do not need Rockwell hardware to practice. You do need a simulator or emulator to *run* what the agent writes.
 
+This module is in Part 1, the free half of the course. Everything in it runs without Rockwell software, including the export checker, which reads a text file. Working inside Studio 5000 itself is Part 2, after the [decision point](../part-2-rockwell/00-decision-point.md); reading a real export from your employer is [Part 2, lesson 06](../part-2-rockwell/06-reading-existing-programs.md).
+
 ### Three kinds of evidence, in increasing order of value
 
 1. **It compiles.** Necessary, nearly worthless.

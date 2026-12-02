@@ -39,3 +39,7 @@ If anything I say about how a step went matters to the course (confusing, wrong,
 
 Begin with step 1.
 ```
+
+## Later: the free vendor software (Labs 11 and 12)
+
+The prompt above sets up the course and its compiler. When you reach Lab 11, [SETUP-FREE-SOFTWARE.md](SETUP-FREE-SOFTWARE.md) has the steps for Connected Components Workbench and Do-more Designer and its own agent prompt. Those are Windows installers you run yourself; an agent only keeps your place. Studio 5000 is not installed until Part 2.

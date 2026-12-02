@@ -12,6 +12,18 @@
 
 ---
 
+## What gets installed, and when
+
+The course has two halves, and you install software only when you reach the part that needs it.
+
+| When | What | Guide | Cost |
+|---|---|---|---|
+| **Now** (Part 1, Labs 00–10) | The course folder, its compiler and test bench | This page | Free |
+| **Later in Part 1** (Labs 11 and 12) | Connected Components Workbench and Do-more Designer. Windows programs, installed in Windows itself, not in the Ubuntu window | [SETUP-FREE-SOFTWARE.md](SETUP-FREE-SOFTWARE.md) | Free |
+| **Part 2 only, after the decision point** | Studio 5000 and an emulator | [part-2-rockwell/01-getting-studio-5000-time.md](part-2-rockwell/01-getting-studio-5000-time.md) | Trial, subscription or employer machine |
+
+Do not install Studio 5000 early. Its free window starts counting on the day you install it.
+
 ## Pick your route
 
 | Your computer | Route | Status |
@@ -101,9 +113,19 @@ REQUIRE_COMPILED=1 ./check.sh
 
 Expected: `READY: ezdxf 1.4.5`, and then a check that passes with none of the `NOT VERIFIED` lines left.
 
+## Step 6b: build the Lab 10 program (when you reach Lab 10)
+
+```bash
+python3 scripts/lab.py build --source labs/plc/station_objects.st --build-dir build/objects --apply
+python3 scripts/lab.py station --build-dir build/objects
+python3 scripts/lab.py equivalence --other build/objects
+```
+
+Expected: `Compiled: ...build/objects/plc-sim`, the same `PASS station: ...` line as Step 5, then `NO DIFFERENCE FOUND: 20000 scans`. Run on the Mac on 2026-12-01; not run on Windows or Linux.
+
 ## Step 7: start the labs
 
-Open [labs/README.md](labs/README.md) and work down the table, predicting before you run. If you have an AI agent, start it in the course folder (`claude`) and see [SETUP-PROMPT.md](SETUP-PROMPT.md) for a safe first message.
+Open [SYLLABUS.md](SYLLABUS.md) for the order and [labs/README.md](labs/README.md) for the labs, predicting before you run. If you have an AI agent, start it in the course folder (`claude`) and see [SETUP-PROMPT.md](SETUP-PROMPT.md) for a safe first message.
 
 To install Claude Code, run the one command for your system from https://code.claude.com/docs/en/setup (on Mac, Linux and WSL: `curl -fsSL https://claude.ai/install.sh | bash`), open a new terminal, and run `claude`. Install it inside Ubuntu on Windows. Never paste a key or password into an agent's chat.
 

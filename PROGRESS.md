@@ -31,3 +31,9 @@ Nine executable labs and four end-of-course case studies are complete as simulat
 Website integration handoff: read `labs/manifest.json` plus `case-studies/README.md` at the final committed course revision. New paths requiring an explicit website import-allowlist decision are `labs/*.md`, `labs/solutions/README.md`, `labs/scenarios/*.json`, `labs/plc/*.st`, `labs/toolchain.lock.json`, selected `labs/evidence/*`, `case-studies/*.md`, `reference/open-source-toolchain.md`, and `reference/bearbrown-plc-inventory.md`. Source executable scripts stay in the course repository unless separately reviewed for downloads. No website files were changed by this task.
 
 Remaining next action belongs to the human: review the synthetic failure/restart policy and teaching content, without mistaking software execution for field approval. No pending author code fix is known. No publication, device action, reference-table verification or gate signature was performed.
+
+## Checkpoint — two-part reorganization, 2026-12-01
+
+Course reorganized as Part 1 (concepts on free software, Tiers 1 and 2), a learner decision point, and Part 2 (Rockwell environment, Tier 3). No file was renamed; `SYLLABUS.md` carries the order. New: `reference/what-transfers.md`, `reference/free-plc-software.md`, `SETUP-FREE-SOFTWARE.md`, Labs 10–12, `part-2-rockwell/`, `project/tools/scale.py`, `lab.py equivalence`, `labs/plc/station_objects.st`. Lab 10 was compiled and run; Labs 11–12 and all of Part 2 are written, not run. Gates G7 and G8 added unsigned. Local only: not pushed, website snapshot not re-imported.
+
+Website handoff: new paths needing an import-allowlist decision in `agentic-plc` are `part-2-rockwell/*.md`, `SETUP-FREE-SOFTWARE.md`, `labs/evidence/run-10.txt`, `labs/evidence/objects/build.json`, plus the two new reference pages and `labs/plc/station_objects.st`, which match existing allowlist patterns.

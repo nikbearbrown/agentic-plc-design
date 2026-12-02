@@ -22,6 +22,14 @@ python3 scripts/check_course.py
 if [ -x build/reference/plc-sim ]; then
   echo "== actual compiled ST and deterministic plant =="
   python3 scripts/lab.py test
+  if [ -x build/objects/plc-sim ]; then
+    echo "== Lab 10: pump-object rebuild, same tests, then compared with the original =="
+    python3 scripts/lab.py station --build-dir build/objects
+    python3 scripts/lab.py equivalence --other build/objects
+  else
+    echo "NOT VERIFIED: Lab 10; run python3 scripts/lab.py build --source labs/plc/station_objects.st --build-dir build/objects --apply"
+    if [ "${REQUIRE_COMPILED:-0}" = "1" ]; then exit 1; fi
+  fi
 else
   echo "NOT VERIFIED: compiled labs; run python3 scripts/lab.py build --apply after setup"
   if [ "${REQUIRE_COMPILED:-0}" = "1" ]; then exit 1; fi

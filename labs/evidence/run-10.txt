@@ -1,0 +1,26 @@
+$ python3 scripts/lab.py station --build-dir build/objects
+PASS station: cycle, alternation, fallback, faults, restart, 5s boundary, chatter, 1024 input images
+$ python3 scripts/lab.py equivalence --other build/objects
+NO DIFFERENCE FOUND: 20000 scans, seed 7; scans with each output on: p1_run=6168, p2_run=3535, high_alarm=3777, invalid_alarm=1398, no_pump_alarm=4642, lead_2=10085, lag_latched=3212, both_pumps=926
+This is evidence for the cases run, not a proof that the programs are identical.
+$ python3 scripts/lab.py equivalence --other build/objects --seed 2026 --scans 100000
+NO DIFFERENCE FOUND: 100000 scans, seed 2026; scans with each output on: p1_run=28313, p2_run=20571, high_alarm=18746, invalid_alarm=6698, no_pump_alarm=21990, lead_2=46390, lag_latched=14791, both_pumps=4222
+This is evidence for the cases run, not a proof that the programs are identical.
+$ python3 scripts/lab.py equivalence --other build/mutants/no-alternation   (must fail)
+DIFFERENT at scan 42 (t=29000 ms, reset=0)
+  inputs : {'fs1_off': 0, 'fs2_lead': 0, 'fs3_lag': 0, 'fs4_high': 0, 'p1_auto': 1, 'p2_auto': 1, 'p1_seal_fail': 0, 'p2_seal_fail': 0, 'p1_overtemp': 0, 'p2_overtemp': 0}
+  first  : {'p1_run': 0, 'p2_run': 0, 'high_alarm': 0, 'invalid_alarm': 0, 'no_pump_alarm': 0, 'lead': 2, 'demand': 0, 'lag_latched': 0}
+  second : {'p1_run': 0, 'p2_run': 0, 'high_alarm': 0, 'invalid_alarm': 0, 'no_pump_alarm': 0, 'lead': 1, 'demand': 0, 'lag_latched': 0}
+exit=1
+$ python3 scripts/lab.py equivalence --other build/mutants/ignore-health   (must fail)
+DIFFERENT at scan 97 (t=0 ms, reset=1)
+  inputs : {'fs1_off': 1, 'fs2_lead': 1, 'fs3_lag': 0, 'fs4_high': 0, 'p1_auto': 1, 'p2_auto': 1, 'p1_seal_fail': 1, 'p2_seal_fail': 0, 'p1_overtemp': 0, 'p2_overtemp': 0}
+  first  : {'p1_run': 0, 'p2_run': 1, 'high_alarm': 0, 'invalid_alarm': 0, 'no_pump_alarm': 0, 'lead': 1, 'demand': 1, 'lag_latched': 0}
+  second : {'p1_run': 1, 'p2_run': 0, 'high_alarm': 0, 'invalid_alarm': 0, 'no_pump_alarm': 0, 'lead': 1, 'demand': 1, 'lag_latched': 0}
+exit=1
+$ python3 scripts/lab.py equivalence --other build/mutants/instant-lag   (must fail)
+DIFFERENT at scan 21 (t=16100 ms, reset=0)
+  inputs : {'fs1_off': 1, 'fs2_lead': 1, 'fs3_lag': 1, 'fs4_high': 0, 'p1_auto': 1, 'p2_auto': 1, 'p1_seal_fail': 0, 'p2_seal_fail': 0, 'p1_overtemp': 0, 'p2_overtemp': 0}
+  first  : {'p1_run': 1, 'p2_run': 0, 'high_alarm': 0, 'invalid_alarm': 0, 'no_pump_alarm': 0, 'lead': 1, 'demand': 1, 'lag_latched': 0}
+  second : {'p1_run': 1, 'p2_run': 1, 'high_alarm': 0, 'invalid_alarm': 0, 'no_pump_alarm': 0, 'lead': 1, 'demand': 1, 'lag_latched': 1}
+exit=1

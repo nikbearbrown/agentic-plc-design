@@ -272,6 +272,43 @@ def compare_original(build_dir, output):
     print('Alarm sets are NOT equivalent: original ST exposes only 3 aggregate alarms; Python has individual trip alarms.')
 
 
+def equivalence(build_dir, other_dir, scans=20000, seed=7):
+    """Feed one long pseudo-random input history to two compiled programs; stop at the first difference."""
+    import random
+    rng = random.Random(seed)
+    bits = inputs(); t = 0
+    on = dict.fromkeys(OUTPUTS[:5] + ['lead_2', 'lag_latched', 'both_pumps'], 0)
+    with Native(build_dir) as a, Native(other_dir) as b:
+        for k in range(scans):
+            reset = k == 0 or rng.random() < 0.002
+            roll = rng.random()
+            if roll < 0.55:
+                # A consistent level, moving one step at a time, like a real wet well.
+                level = max(0, min(4, sum(bits[:4]) + rng.choice((-1, 0, 0, 1))))
+                bits[:4] = [int(level >= n) for n in range(1, 5)]
+            elif roll < 0.62:
+                bits[rng.randrange(4)] ^= 1          # a float that disagrees with its neighbours
+            if rng.random() < 0.03:
+                j = rng.randrange(4, 10)             # a selector or trip input changes,
+                healthy = int(j < 6)                 # and usually comes back healthy
+                bits[j] = healthy if rng.random() < 0.75 else 1 - healthy
+            t = 0 if reset else t + rng.choice((100, 100, 100, 500, 2500))
+            if t > 86000000: reset, t = True, 0
+            ra = a.scan(bits, ms=t, reset=reset); rb = b.scan(bits, ms=t, reset=reset)
+            if ra != rb:
+                print(f'DIFFERENT at scan {k} (t={t} ms, reset={int(reset)})')
+                print('  inputs :', dict(zip(INPUTS, bits)))
+                print('  first  :', dict(zip(OUTPUTS, ra)))
+                print('  second :', dict(zip(OUTPUTS, rb)))
+                raise SystemExit(1)
+            for name in OUTPUTS[:5]: on[name] += ra[OUTPUTS.index(name)]
+            on['lead_2'] += ra[5] == 2; on['lag_latched'] += ra[7]; on['both_pumps'] += ra[0] and ra[1]
+    assert all(on.values()), ('history never exercised an output; comparison too weak', on)
+    print(f'NO DIFFERENCE FOUND: {scans} scans, seed {seed}; scans with each output on: '
+          + ', '.join(f'{k}={v}' for k, v in on.items()))
+    print('This is evidence for the cases run, not a proof that the programs are identical.')
+
+
 def test_all(build_dir):
     foundations(build_dir); station_tests(build_dir)
     replay(build_dir, ROOT/'labs/scenarios/cycle.json', build_dir/'cycle.csv')
@@ -298,7 +335,7 @@ def main():
     sub = p.add_subparsers(dest='command',required=True)
     b = sub.add_parser('build'); b.add_argument('--apply',action='store_true'); b.add_argument('--mutant',choices=MUTANTS)
     b.add_argument('--source',type=Path,help='build a learner COPY of Station, without editing it')
-    for name in ('test','foundations','station','compare','replay','plant','mutations'):
+    for name in ('test','foundations','station','compare','replay','plant','mutations','equivalence'):
         sub.add_parser(name)
     for child in sub.choices.values(): child.add_argument('--build-dir',type=Path,default=DEFAULT_BUILD)
     sub.choices['replay'].add_argument('scenario',type=Path)
@@ -306,6 +343,9 @@ def main():
         sub.choices[name].add_argument('--output',type=Path)
     sub.choices['plant'].add_argument('--fault',choices=['none','pump1-trip','both-trip','bad-float','blocked-pump1'],default='none')
     sub.choices['mutations'].add_argument('--apply',action='store_true')
+    sub.choices['equivalence'].add_argument('--other',type=Path,required=True,help='second build directory to compare')
+    sub.choices['equivalence'].add_argument('--scans',type=int,default=20000)
+    sub.choices['equivalence'].add_argument('--seed',type=int,default=7)
     args = p.parse_args(); out = args.build_dir
     if args.command == 'build': build(out,args.apply,args.mutant,args.source)
     elif args.command == 'test': test_all(out)
@@ -313,6 +353,7 @@ def main():
     elif args.command == 'station': station_tests(out)
     elif args.command == 'compare': compare_original(out,args.output or out/'original-comparison.csv')
     elif args.command == 'replay': replay(out,args.scenario,args.output or out/'replay.csv')
+    elif args.command == 'equivalence': equivalence(out,args.other,args.scans,args.seed)
     elif args.command == 'plant': plant(out,args.output or out/'plant.csv',args.fault)
     elif args.command == 'mutations':
         if not args.apply:

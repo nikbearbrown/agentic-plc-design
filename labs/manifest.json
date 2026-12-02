@@ -1,390 +1,497 @@
 {
-  "schema_version": 1,
-  "title": "Agentic PLC Design — executable lab spine",
-  "simulation_only": true,
-  "human_gates": "unsigned",
-  "source_commit": "Use the immutable Git commit containing this manifest; execution source checkpoint is recorded in labs/VERIFICATION.md.",
-  "labs": [
-    {
-      "id": "lab-00",
-      "title": "Setup",
-      "path": "labs/00-setup.md",
-      "prerequisites": [],
-      "execution_kind": "compiled_st",
-      "status": "learner-executed",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "00-setup",
-      "module_associations": [
-        "00",
-        "12"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 scripts/bootstrap.py",
-        "python3 scripts/bootstrap.py --apply",
-        "python3 scripts/lab.py build",
-        "python3 scripts/lab.py build --apply"
-      ],
-      "expected_outputs_document": "labs/00-setup.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "compiled-control simulation"
-      }
-    },
-    {
-      "id": "lab-01",
-      "title": "Scan and state",
-      "path": "labs/01-scan-and-state.md",
-      "prerequisites": [
-        "lab-00"
-      ],
-      "execution_kind": "compiled_st",
-      "status": "learner-executed",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "01-scan-and-state",
-      "module_associations": [
-        "05",
-        "06"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 scripts/lab.py foundations"
-      ],
-      "expected_outputs_document": "labs/01-scan-and-state.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "compiled-control simulation"
-      }
-    },
-    {
-      "id": "lab-02",
-      "title": "Timers and edges",
-      "path": "labs/02-timers-and-edges.md",
-      "prerequisites": [
-        "lab-01"
-      ],
-      "execution_kind": "compiled_st",
-      "status": "learner-executed",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "02-timers-and-edges",
-      "module_associations": [
-        "05",
-        "06"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 scripts/lab.py replay labs/scenarios/timer.json"
-      ],
-      "expected_outputs_document": "labs/02-timers-and-edges.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "compiled-control simulation"
-      }
-    },
-    {
-      "id": "lab-03",
-      "title": "Duplex contract",
-      "path": "labs/03-duplex-contract.md",
-      "prerequisites": [
-        "lab-02"
-      ],
-      "execution_kind": "compiled_st",
-      "status": "learner-executed",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "03-duplex-contract",
-      "module_associations": [
-        "01",
-        "05",
-        "06"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 scripts/lab.py station",
-        "python3 scripts/lab.py replay labs/scenarios/cycle.json"
-      ],
-      "expected_outputs_document": "labs/03-duplex-contract.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "compiled-control simulation"
-      }
-    },
-    {
-      "id": "lab-04",
-      "title": "Closed-loop plant",
-      "path": "labs/04-closed-loop-plant.md",
-      "prerequisites": [
-        "lab-03"
-      ],
-      "execution_kind": "compiled_st_with_python_plant",
-      "status": "learner-executed",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "04-closed-loop-plant",
-      "module_associations": [
-        "09"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 scripts/lab.py plant",
-        "python3 scripts/view_trace.py build/reference/plant.csv --output build/reference/plant.html"
-      ],
-      "expected_outputs_document": "labs/04-closed-loop-plant.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "compiled-control simulation"
-      }
-    },
-    {
-      "id": "lab-05",
-      "title": "Break, test, repair",
-      "path": "labs/05-break-test-repair.md",
-      "prerequisites": [
-        "lab-04"
-      ],
-      "execution_kind": "compiled_st",
-      "status": "learner-executed",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "05-break-test-repair",
-      "module_associations": [
-        "10"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 scripts/lab.py mutations",
-        "python3 scripts/lab.py mutations --apply"
-      ],
-      "expected_outputs_document": "labs/05-break-test-repair.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "compiled-control simulation"
-      }
-    },
-    {
-      "id": "lab-06",
-      "title": "Two oracles",
-      "path": "labs/06-two-oracles.md",
-      "prerequisites": [
-        "lab-05"
-      ],
-      "execution_kind": "compiled_st_vs_python_model",
-      "status": "learner-executed",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "06-two-oracles",
-      "module_associations": [
-        "05",
-        "06"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 scripts/lab.py compare"
-      ],
-      "expected_outputs_document": "labs/06-two-oracles.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "compiled-control simulation"
-      }
-    },
-    {
-      "id": "lab-07",
-      "title": "Agent evidence",
-      "path": "labs/07-agent-evidence.md",
-      "prerequisites": [
-        "lab-06"
-      ],
-      "execution_kind": "workflow",
-      "status": "workflow-exercised",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "07-agent-evidence",
-      "module_associations": [
-        "08",
-        "10"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 scripts/lab.py test",
-        "REQUIRE_COMPILED=1 ./check.sh"
-      ],
-      "expected_outputs_document": "labs/07-agent-evidence.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": false,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "review workflow and regression commands"
-      }
-    },
-    {
-      "id": "lab-08",
-      "title": "Capstone",
-      "path": "labs/08-capstone.md",
-      "prerequisites": [
-        "lab-07"
-      ],
-      "execution_kind": "integrated_simulation",
-      "status": "learner-executed",
-      "evidence": "labs/VERIFICATION.md",
-      "slug": "08-capstone",
-      "module_associations": [
-        "11"
-      ],
-      "entry_point": "scripts/lab.py",
-      "setup": "labs/00-setup.md",
-      "commands": [
-        "python3 project/tools/apd.py check project/variants/a-baseline.toml",
-        "python3 scripts/lab.py test",
-        "REQUIRE_COMPILED=1 ./check.sh"
-      ],
-      "expected_outputs_document": "labs/08-capstone.md",
-      "toolchain_lock": "labs/toolchain.lock.json",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
-        "evidence_kind": "compiled-control simulation"
-      }
-    },
-    {
-      "id": "lab-09",
-      "title": "Drawing edits with ezdxf",
-      "path": "labs/09-drawing-edits-ezdxf.md",
-      "prerequisites": [
-        "lab-00"
-      ],
-      "execution_kind": "python_dxf",
-      "status": "author-executed",
-      "evidence": "feedback/agent-runs/AR-0001-lab-09-ezdxf.md",
-      "slug": "09-drawing-edits-ezdxf",
-      "module_associations": [
-        "03",
-        "04"
-      ],
-      "entry_point": "project/tools/dxf_edit.py",
-      "setup": "labs/09-drawing-edits-ezdxf.md",
-      "commands": [
-        "python3 scripts/dxf_setup.py",
-        "python3 scripts/dxf_setup.py --apply",
-        "python3 project/tools/apd.py dxf extract labs/dxf/station-a.dxf",
-        "python3 project/tools/apd.py dxf replace labs/dxf/station-a.dxf \"7.5 HP\" \"10 HP\" --exclude-layer REV-HISTORY",
-        "python3 project/tools/apd.py dxf replace labs/dxf/station-a.dxf \"7.5 HP\" \"10 HP\" --exclude-layer REV-HISTORY --apply --out scratch/station-a-10hp.dxf"
-      ],
-      "expected_outputs_document": "labs/09-drawing-edits-ezdxf.md",
-      "toolchain_lock": "labs/dxf/requirements.txt",
-      "fixture_provenance": "synthetic course-authored; no customer material",
-      "fixture_license": "existing course copyright; no license change",
-      "cleanup": "Generated scratch/ outputs and .toolchain/venv-dxf are git-ignored and disposable; the fixture labs/dxf/station-a.dxf is never modified by the tools.",
-      "verification": {
-        "native_execution": true,
-        "human_review": false,
-        "browser_visual_review": false,
-        "learner_review": "none; awaiting JP (see feedback/)",
-        "evidence_kind": "ezdxf text-edit simulation on a synthetic DXF; not opened in any CAD program"
-      }
-    }
-  ],
-  "case_studies": [
-    {
-      "id": "case-1",
-      "path": "case-studies/01-tia-portal-openness-mcp.md",
-      "status": "source-reviewed; local adaptation executed; vendor execution NOT VERIFIED"
-    },
-    {
-      "id": "case-2",
-      "path": "case-studies/02-totally-integrated-claude.md",
-      "status": "source-reviewed; local adaptation executed; vendor execution NOT VERIFIED"
-    },
-    {
-      "id": "case-3",
-      "path": "case-studies/03-twincat-agent.md",
-      "status": "source-reviewed; local adaptation executed; vendor execution NOT VERIFIED"
-    },
-    {
-      "id": "case-4",
-      "path": "case-studies/04-evidence-driven-repair.md",
-      "status": "source-reviewed; local adaptation executed; vendor execution NOT VERIFIED"
-    }
-  ],
-  "platform_tested": {
-    "os": "macOS 26.5.1",
-    "arch": "arm64",
-    "python": "3.14.6",
-    "native_compiler": "LLVM 22.1.7",
-    "matiec_commit": "3a41303bcb4e50403417bc39c63f88981d7d961e"
+ "schema_version": 1,
+ "title": "Agentic PLC Design \u2014 Part 1 labs (free software)",
+ "simulation_only": true,
+ "human_gates": "unsigned",
+ "source_commit": "Use the immutable Git commit containing this manifest; execution source checkpoint is recorded in labs/VERIFICATION.md.",
+ "labs": [
+  {
+   "id": "lab-00",
+   "title": "Setup",
+   "path": "labs/00-setup.md",
+   "prerequisites": [],
+   "execution_kind": "compiled_st",
+   "status": "learner-executed",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "00-setup",
+   "module_associations": [
+    "00",
+    "12"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/bootstrap.py",
+    "python3 scripts/bootstrap.py --apply",
+    "python3 scripts/lab.py build",
+    "python3 scripts/lab.py build --apply"
+   ],
+   "expected_outputs_document": "labs/00-setup.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "compiled-control simulation"
+   }
   },
-  "public_safe_assets": [
-    "labs/plc/foundations.st",
-    "labs/plc/station.st",
-    "labs/scenarios/cycle.json",
-    "labs/scenarios/timer.json",
-    "labs/toolchain.lock.json",
-    "labs/evidence/cycle.csv",
-    "labs/evidence/timer.csv",
-    "labs/evidence/original-comparison.csv",
-    "labs/evidence/plant.csv",
-    "labs/evidence/both-trip.csv",
-    "labs/evidence/bad-float.csv"
-  ]
+  {
+   "id": "lab-01",
+   "title": "Scan and state",
+   "path": "labs/01-scan-and-state.md",
+   "prerequisites": [
+    "lab-00"
+   ],
+   "execution_kind": "compiled_st",
+   "status": "learner-executed",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "01-scan-and-state",
+   "module_associations": [
+    "05",
+    "06"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/lab.py foundations"
+   ],
+   "expected_outputs_document": "labs/01-scan-and-state.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "compiled-control simulation"
+   }
+  },
+  {
+   "id": "lab-02",
+   "title": "Timers and edges",
+   "path": "labs/02-timers-and-edges.md",
+   "prerequisites": [
+    "lab-01"
+   ],
+   "execution_kind": "compiled_st",
+   "status": "learner-executed",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "02-timers-and-edges",
+   "module_associations": [
+    "05",
+    "06"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/lab.py replay labs/scenarios/timer.json"
+   ],
+   "expected_outputs_document": "labs/02-timers-and-edges.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "compiled-control simulation"
+   }
+  },
+  {
+   "id": "lab-03",
+   "title": "Duplex contract",
+   "path": "labs/03-duplex-contract.md",
+   "prerequisites": [
+    "lab-02"
+   ],
+   "execution_kind": "compiled_st",
+   "status": "learner-executed",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "03-duplex-contract",
+   "module_associations": [
+    "01",
+    "05",
+    "06"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/lab.py station",
+    "python3 scripts/lab.py replay labs/scenarios/cycle.json"
+   ],
+   "expected_outputs_document": "labs/03-duplex-contract.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "compiled-control simulation"
+   }
+  },
+  {
+   "id": "lab-04",
+   "title": "Closed-loop plant",
+   "path": "labs/04-closed-loop-plant.md",
+   "prerequisites": [
+    "lab-03"
+   ],
+   "execution_kind": "compiled_st_with_python_plant",
+   "status": "learner-executed",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "04-closed-loop-plant",
+   "module_associations": [
+    "09"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/lab.py plant",
+    "python3 scripts/view_trace.py build/reference/plant.csv --output build/reference/plant.html"
+   ],
+   "expected_outputs_document": "labs/04-closed-loop-plant.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "compiled-control simulation"
+   }
+  },
+  {
+   "id": "lab-05",
+   "title": "Break, test, repair",
+   "path": "labs/05-break-test-repair.md",
+   "prerequisites": [
+    "lab-04"
+   ],
+   "execution_kind": "compiled_st",
+   "status": "learner-executed",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "05-break-test-repair",
+   "module_associations": [
+    "10"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/lab.py mutations",
+    "python3 scripts/lab.py mutations --apply"
+   ],
+   "expected_outputs_document": "labs/05-break-test-repair.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "compiled-control simulation"
+   }
+  },
+  {
+   "id": "lab-06",
+   "title": "Two oracles",
+   "path": "labs/06-two-oracles.md",
+   "prerequisites": [
+    "lab-05"
+   ],
+   "execution_kind": "compiled_st_vs_python_model",
+   "status": "learner-executed",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "06-two-oracles",
+   "module_associations": [
+    "05",
+    "06"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/lab.py compare"
+   ],
+   "expected_outputs_document": "labs/06-two-oracles.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "compiled-control simulation"
+   }
+  },
+  {
+   "id": "lab-07",
+   "title": "Agent evidence",
+   "path": "labs/07-agent-evidence.md",
+   "prerequisites": [
+    "lab-06"
+   ],
+   "execution_kind": "workflow",
+   "status": "workflow-exercised",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "07-agent-evidence",
+   "module_associations": [
+    "08",
+    "10"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/lab.py test",
+    "REQUIRE_COMPILED=1 ./check.sh"
+   ],
+   "expected_outputs_document": "labs/07-agent-evidence.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": false,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "review workflow and regression commands"
+   }
+  },
+  {
+   "id": "lab-08",
+   "title": "Capstone",
+   "path": "labs/08-capstone.md",
+   "prerequisites": [
+    "lab-07"
+   ],
+   "execution_kind": "integrated_simulation",
+   "status": "learner-executed",
+   "evidence": "labs/VERIFICATION.md",
+   "slug": "08-capstone",
+   "module_associations": [
+    "11"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 project/tools/apd.py check project/variants/a-baseline.toml",
+    "python3 scripts/lab.py test",
+    "REQUIRE_COMPILED=1 ./check.sh"
+   ],
+   "expected_outputs_document": "labs/08-capstone.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ and downloaded .toolchain/ are ignored, repository-local and disposable when no lab process runs; preserve source and evidence. No cleanup automatically executed.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "executed on same macOS host with cached toolchain; see labs/LEARNER-REPORT.md",
+    "evidence_kind": "compiled-control simulation"
+   }
+  },
+  {
+   "id": "lab-09",
+   "title": "Drawing edits with ezdxf",
+   "path": "labs/09-drawing-edits-ezdxf.md",
+   "prerequisites": [
+    "lab-00"
+   ],
+   "execution_kind": "python_dxf",
+   "status": "author-executed",
+   "evidence": "feedback/agent-runs/AR-0001-lab-09-ezdxf.md",
+   "slug": "09-drawing-edits-ezdxf",
+   "module_associations": [
+    "03",
+    "04"
+   ],
+   "entry_point": "project/tools/dxf_edit.py",
+   "setup": "labs/09-drawing-edits-ezdxf.md",
+   "commands": [
+    "python3 scripts/dxf_setup.py",
+    "python3 scripts/dxf_setup.py --apply",
+    "python3 project/tools/apd.py dxf extract labs/dxf/station-a.dxf",
+    "python3 project/tools/apd.py dxf replace labs/dxf/station-a.dxf \"7.5 HP\" \"10 HP\" --exclude-layer REV-HISTORY",
+    "python3 project/tools/apd.py dxf replace labs/dxf/station-a.dxf \"7.5 HP\" \"10 HP\" --exclude-layer REV-HISTORY --apply --out scratch/station-a-10hp.dxf"
+   ],
+   "expected_outputs_document": "labs/09-drawing-edits-ezdxf.md",
+   "toolchain_lock": "labs/dxf/requirements.txt",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated scratch/ outputs and .toolchain/venv-dxf are git-ignored and disposable; the fixture labs/dxf/station-a.dxf is never modified by the tools.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "none; awaiting JP (see feedback/)",
+    "evidence_kind": "ezdxf text-edit simulation on a synthetic DXF; not opened in any CAD program"
+   }
+  },
+  {
+   "id": "lab-10",
+   "title": "Pump objects",
+   "path": "labs/10-pump-objects.md",
+   "prerequisites": [
+    "lab-03",
+    "lab-05"
+   ],
+   "execution_kind": "compiled_st",
+   "status": "author-executed",
+   "evidence": "labs/evidence/run-10.txt",
+   "slug": "10-pump-objects",
+   "module_associations": [
+    "06"
+   ],
+   "entry_point": "scripts/lab.py",
+   "setup": "labs/00-setup.md",
+   "commands": [
+    "python3 scripts/lab.py build --source labs/plc/station_objects.st --build-dir build/objects --apply",
+    "python3 scripts/lab.py station --build-dir build/objects",
+    "python3 scripts/lab.py equivalence --other build/objects"
+   ],
+   "expected_outputs_document": "labs/10-pump-objects.md",
+   "toolchain_lock": "labs/toolchain.lock.json",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Generated build/ is git-ignored and disposable; source programs are never edited.",
+   "verification": {
+    "native_execution": true,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "none",
+    "evidence_kind": "compiled-control simulation; pseudo-random differential comparison against station.st, not a proof of equivalence"
+   }
+  },
+  {
+   "id": "lab-11",
+   "title": "Second platform",
+   "path": "labs/11-second-platform.md",
+   "prerequisites": [
+    "lab-03",
+    "lab-10"
+   ],
+   "execution_kind": "learner_hands_on_vendor_software",
+   "status": "written-not-run",
+   "evidence": "none",
+   "slug": "11-second-platform",
+   "module_associations": [
+    "06"
+   ],
+   "entry_point": "none; done by hand in Connected Components Workbench",
+   "setup": "SETUP-FREE-SOFTWARE.md",
+   "commands": [],
+   "expected_outputs_document": "labs/11-second-platform.md",
+   "toolchain_lock": "none; vendor software, version recorded by the learner",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Uninstall the vendor software the usual way; nothing is written to this repository except the learner's scratch/ notes.",
+   "verification": {
+    "native_execution": false,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "none",
+    "evidence_kind": "none; vendor software not installed or run by the author"
+   }
+  },
+  {
+   "id": "lab-12",
+   "title": "Analog level and PID",
+   "path": "labs/12-analog-level-and-pid.md",
+   "prerequisites": [
+    "lab-03"
+   ],
+   "execution_kind": "learner_hands_on_vendor_software",
+   "status": "written-not-run",
+   "evidence": "project/tests/test_scale.py (Part A arithmetic only)",
+   "slug": "12-analog-level-and-pid",
+   "module_associations": [
+    "02",
+    "06"
+   ],
+   "entry_point": "project/tools/scale.py for Part A; Parts B-D by hand in Do-more Designer",
+   "setup": "SETUP-FREE-SOFTWARE.md",
+   "commands": [
+    "python3 project/tools/apd.py scale 19200 --raw 6400 32000 --eng 0 15"
+   ],
+   "expected_outputs_document": "labs/12-analog-level-and-pid.md",
+   "toolchain_lock": "none; vendor software, version recorded by the learner",
+   "fixture_provenance": "synthetic course-authored; no customer material",
+   "fixture_license": "existing course copyright; no license change",
+   "cleanup": "Uninstall the vendor software the usual way.",
+   "verification": {
+    "native_execution": false,
+    "human_review": false,
+    "browser_visual_review": false,
+    "learner_review": "none",
+    "evidence_kind": "scaling arithmetic unit-tested; vendor software not installed or run by the author"
+   }
+  }
+ ],
+ "case_studies": [
+  {
+   "id": "case-1",
+   "path": "case-studies/01-tia-portal-openness-mcp.md",
+   "status": "source-reviewed; local adaptation executed; vendor execution NOT VERIFIED"
+  },
+  {
+   "id": "case-2",
+   "path": "case-studies/02-totally-integrated-claude.md",
+   "status": "source-reviewed; local adaptation executed; vendor execution NOT VERIFIED"
+  },
+  {
+   "id": "case-3",
+   "path": "case-studies/03-twincat-agent.md",
+   "status": "source-reviewed; local adaptation executed; vendor execution NOT VERIFIED"
+  },
+  {
+   "id": "case-4",
+   "path": "case-studies/04-evidence-driven-repair.md",
+   "status": "source-reviewed; local adaptation executed; vendor execution NOT VERIFIED"
+  }
+ ],
+ "platform_tested": {
+  "os": "macOS 26.5.1",
+  "arch": "arm64",
+  "python": "3.14.6",
+  "native_compiler": "LLVM 22.1.7",
+  "matiec_commit": "3a41303bcb4e50403417bc39c63f88981d7d961e"
+ },
+ "public_safe_assets": [
+  "labs/plc/foundations.st",
+  "labs/plc/station.st",
+  "labs/scenarios/cycle.json",
+  "labs/scenarios/timer.json",
+  "labs/toolchain.lock.json",
+  "labs/evidence/cycle.csv",
+  "labs/evidence/timer.csv",
+  "labs/evidence/original-comparison.csv",
+  "labs/evidence/plant.csv",
+  "labs/evidence/both-trip.csv",
+  "labs/evidence/bad-float.csv",
+  "labs/plc/station_objects.st",
+  "labs/evidence/run-10.txt"
+ ],
+ "course_structure": {
+  "part_1": "Concepts on free software: modules/, labs/, case-studies/",
+  "decision_point": "part-2-rockwell/00-decision-point.md",
+  "part_2": "Rockwell environment: part-2-rockwell/ (written, not run)",
+  "tier_map": "reference/what-transfers.md"
+ }
 }

@@ -14,15 +14,19 @@ assert len(ids)==len(manifest['labs']) and len(ids)>=9, 'lab ids must be unique'
 for lab in manifest['labs']:
     assert (ROOT/lab['path']).is_file(),lab['path']
     assert set(lab['prerequisites']) <= ids
-    assert lab['status'] in {'author-executed','verification-in-progress','learner-executed','workflow-exercised'}
-paths=[ROOT/'README.md',ROOT/'SYLLABUS.md']
-for directory in ('labs','case-studies','reference','feedback'):
+    assert lab['status'] in {'author-executed','verification-in-progress','learner-executed','workflow-exercised','written-not-run'}
+paths=[ROOT/'README.md',ROOT/'SYLLABUS.md',ROOT/'SETUP.md',ROOT/'SETUP-FREE-SOFTWARE.md']
+for directory in ('labs','case-studies','reference','feedback','part-2-rockwell'):
     paths.extend((ROOT/directory).rglob('*.md'))
 for path in paths:
     for url in re.findall(r'\[[^\]]*\]\(([^)]+)\)',path.read_text()):
         if '://' in url or url.startswith('#'):continue
         target=url.split('#')[0]
         if target:assert (path.parent/target).exists(),f'Broken link: {path.relative_to(ROOT)} -> {url}'
+for lesson in sorted((ROOT/'part-2-rockwell').glob('*.md')):
+    text=lesson.read_text()
+    assert '## Executive summary' in text, f'{lesson.name}: missing executive summary'
+    assert lesson.name=='00-decision-point.md' or 'UNVERIFIED' in text, f'{lesson.name}: Part 2 lessons must say UNVERIFIED until gate G8 is signed'
 print(f'PASS course index and local links: {len(manifest["labs"])} labs, {len(paths)} Markdown files')
 for bad in ({'p1_overtemper':1}, {'level':-1}, {'level':5}, {'level':True},
             {'level':1.5}, {'p1_auto':2}, {'p1_auto':1.0}, {'p1_auto':'1'}):

@@ -1,0 +1,39 @@
+{
+  "matiec_commit": "3a41303bcb4e50403417bc39c63f88981d7d961e",
+  "mutant": null,
+  "sources": {
+    "labs/plc/foundations.st": "e7084e1829b797a47eb0cd164e288d53434f9f6a11829c98623e6044ab28a78d",
+    "labs/plc/station_objects.st": "2cd2d8a0def587b5fa10ed88ec6ef2e77033a6008af45be215d752304b08c473",
+    "project/plc/lead_lag.st": "4b10ebc889c61ac176140f6df0ec5530265ada24a586be04af416866ab57cd88",
+    "labs/runtime/harness.c": "40cb5a55910e1165051b9ea30f4b3df06f4ea4c3c3b9491c779b7c7057767259"
+  },
+  "commands": [
+    [
+      ".toolchain/prefix/bin/iec2c",
+      "-I",
+      ".toolchain/src/matiec-3a41303bcb4e50403417bc39c63f88981d7d961e/lib",
+      "-T",
+      "build/objects",
+      "build/objects/combined.st"
+    ],
+    [
+      "/opt/homebrew/opt/llvm/bin/clang",
+      "-std=c99",
+      "-O2",
+      "-Wno-unused-function",
+      "-I",
+      ".toolchain/src/matiec-3a41303bcb4e50403417bc39c63f88981d7d961e/lib/C",
+      "-I",
+      "build/objects",
+      "build/objects/harness.c",
+      "-lm",
+      "-o",
+      "build/objects/plc-sim"
+    ]
+  ],
+  "compiler": "Homebrew clang version 22.1.7",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "python": "3.14.6",
+  "combined_st_sha256": "be7ea461d4b0e8a2edd11c8fc436fccd644f5fa4ca3756bd65e8da8223065f2a",
+  "executable_sha256": "bfdf846da564d24c921a7d75a3f9f23b0cc4cec14d6da0c1e385059dd793f8d4"
+}

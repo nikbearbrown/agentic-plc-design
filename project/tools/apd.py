@@ -20,6 +20,7 @@ USAGE = """commands:
   spec SPEC.md CHECKLIST.csv
   log LOG.csv
   vectors                    reference-model test vectors (CSV)
+  scale RAW --raw LO HI --eng LO HI   analog scaling arithmetic (Lab 12)
   dxf ...                    edit a DXF copy with ezdxf (plan by default); needs scripts/dxf_setup.py --apply
 """
 
@@ -62,7 +63,7 @@ def main(argv):
             return 2
         return subprocess.run([str(venv_py), str(Path(__file__).resolve().parent / "dxf_edit.py"), *rest]).returncode
     mods = {"lisp": "lisp_gen", "lint": "lisp_lint", "crosscheck": "crosscheck", "l5x": "l5x_check",
-            "spec": "spec_check", "log": "log_summary", "vectors": "vectors"}
+            "spec": "spec_check", "log": "log_summary", "vectors": "vectors", "scale": "scale"}
     if cmd in mods:
         m = __import__(mods[cmd])
         return m.main(rest) or 0

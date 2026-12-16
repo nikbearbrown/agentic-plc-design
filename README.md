@@ -30,7 +30,15 @@ Every module has the same shape:
 
 The prompts are domain-specific on purpose. There are no generic "write me a PLC program" prompts in this course.
 
-## Start here
+## Start with the complete free course
+
+Follow the [current syllabus](https://github.com/nikbearbrown/agentic-plc-design/blob/course/open-source-plc-labs/SYLLABUS.md) or the [course website](https://plcdesign.dev/course/). Work through the free setup, Labs 00–02, and Module 01, then continue to [Module 05: The Oracle](https://github.com/nikbearbrown/agentic-plc-design/blob/course/open-source-plc-labs/modules/05-the-oracle.md). The oracle is a free reference-model and test-vector exercise, not Studio 5000. Follow the remaining free labs and modules in syllabus order. The [free capstone](https://github.com/nikbearbrown/agentic-plc-design/blob/course/open-source-plc-labs/labs/08-capstone.md) is the core course's finish line; no vendor purchase is required to complete it.
+
+The [decision point](https://github.com/nikbearbrown/agentic-plc-design/blob/course/open-source-plc-labs/part-2-rockwell/00-decision-point.md) is only for learners choosing to specialize after the free course. [Rockwell Studio 5000](https://github.com/nikbearbrown/agentic-plc-design/blob/course/open-source-plc-labs/part-2-rockwell/README.md) is the first optional vendor track, not a requirement.
+
+The original module-only walkthrough is preserved below for reference. It is not the current course sequence.
+
+## Original walkthrough (historical)
 
 ```bash
 cd agentic-plc-design
@@ -39,7 +47,7 @@ cd agentic-plc-design
 
 That runs 31 tests. It should end with `ok: flawed controller fails as designed` (yes, a test that is *supposed* to fail; Module 5 explains). Then open [modules/00-orientation.md](modules/00-orientation.md).
 
-## The modules
+## Original module index (historical)
 
 | # | Module | You build or learn |
 |---|---|---|
